@@ -2,6 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:shared="clr-namespace:LibVLCSharp.MAUI;assembly=LibVLCSharp.MAUI"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              xmlns:local="clr-namespace:VLCPlayerTest"
              x:Class="VLCPlayerTest.MainPage">
     <ContentPage.BindingContext>
@@ -17,6 +18,8 @@
                 Aspect="AspectFit"
                 SemanticProperties.Description="dot net bot in a hovercraft number nine" />-->
             <shared:VideoView x:Name="VideoView"
+                              IsEnabled="True"
+                              IsVisible="True"
                     MediaPlayer="{Binding MediaPlayer}"
                               MediaPlayerChanged="VideoView_MediaPlayerChanged"
                               HorizontalOptions="FillAndExpand"
@@ -25,6 +28,16 @@
                               WidthRequest="600"
                               BackgroundColor="Black"
                               HandlerChanged="VideoView_HandlerChanged"/>
+            <!--<toolkit:MediaElement Source="https://dash.akamaized.net/dash264/TestCasesIOP33/adapatationSetSwitching/5/manifest.mpd"
+                                  HeightRequest="400"/>-->
+            <!--<toolkit:MediaElement Source="http://localhost/dash/segments/4/manifest.mpd"/>-->
+            <HorizontalStackLayout Spacing="10"
+                                   HorizontalOptions="CenterAndExpand">
+                <Button x:Name="ChangeTrackBtn" Clicked="ChangeTrack_Clicked" Text="Change Track"/>
+                <Button x:Name="StopButton" Clicked="StopBtn_Clicked" Text="Stop Track"/>
+                <Button x:Name="Play" Clicked="PlayBtn_Clicked" Text="Play Track"/>
+            </HorizontalStackLayout>
+            
 
             <!--<Label
                 Text="Hello, World!"

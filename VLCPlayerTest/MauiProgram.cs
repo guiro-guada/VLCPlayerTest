@@ -1,4 +1,5 @@
-﻿using LibVLCSharp.MAUI;
+﻿using CommunityToolkit.Maui;
+using LibVLCSharp.MAUI;
 using Microsoft.Extensions.Logging;
 
 namespace VLCPlayerTest
@@ -10,6 +11,7 @@ namespace VLCPlayerTest
             var builder = MauiApp.CreateBuilder();
             builder
                 .UseMauiApp<App>()
+                .UseMauiCommunityToolkitMediaElement()
                 .UseLibVLCSharp()
                 .ConfigureFonts(fonts =>
                 {
